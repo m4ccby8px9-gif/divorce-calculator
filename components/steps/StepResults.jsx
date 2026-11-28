@@ -34,10 +34,16 @@ export default function StepResults({ formData, resetForm }) {
         <p className="mt-3 text-5xl font-bold text-emerald-900">
           {formatCurrency(result.childSupportAmount)}
         </p>
-        <p className="mt-3 text-sm text-emerald-700">
-          <span className="font-semibold">{result.payorName}</span> pays{" "}
-          <span className="font-semibold">{result.payeeName}</span> per month
-        </p>
+        {result.formula.numberOfChildren === 0 ? (
+          <p className="mt-3 text-sm text-emerald-700">
+            No child support: no minor children were entered
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-emerald-700">
+            <span className="font-semibold">{result.payorName}</span> pays{" "}
+            <span className="font-semibold">{result.payeeName}</span> per month
+          </p>
+        )}
         <p className="mt-1 text-xs text-emerald-600">
           Based on CA Family Code § 4055 — CS = K[HN − (H%)(TN)]
         </p>

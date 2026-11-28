@@ -28,7 +28,7 @@ export default function StepFamily({ formData, updateFormData }) {
           <StepperButton
             onClick={() =>
               updateFormData({
-                numberOfChildren: Math.max(1, formData.numberOfChildren - 1),
+                numberOfChildren: Math.max(0, formData.numberOfChildren - 1),
               })
             }
             ariaLabel="Decrease number of children"
@@ -38,13 +38,13 @@ export default function StepFamily({ formData, updateFormData }) {
 
           <input
             type="number"
-            min={1}
+            min={0}
             max={10}
             value={formData.numberOfChildren}
             onChange={(e) => {
               const val = Math.min(
                 10,
-                Math.max(1, Number(e.target.value) || 1)
+                Math.max(0, Number(e.target.value) || 0)
               );
               updateFormData({ numberOfChildren: val });
             }}
