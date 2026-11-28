@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Info, Users, Scale, Percent } from "lucide-react";
+import { Info, Users, Scale, Percent, Baby } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // StepFamily
@@ -90,6 +90,28 @@ export default function StepFamily({ formData, updateFormData }) {
           value={formData.parentBFilingStatus}
           onChange={(val) => updateFormData({ parentBFilingStatus: val })}
         />
+      </FieldGroup>
+
+      {/* ------------------------------------------------------------ */}
+      {/* CHILDREN CLAIMED FOR TAXES */}
+      {/* ------------------------------------------------------------ */}
+      <FieldGroup
+        icon={<Baby size={18} />}
+        label="Children each parent claims on their taxes"
+        tooltip="How many children each parent lists as dependents on their tax return (Form 1040, Dependents section). On an Xspouse printout this is '# exemptions' minus 1 for the parent. Leave blank to let the calculator decide: a Head of Household filer claims all the children."
+      >
+        <div className="grid grid-cols-2 gap-4">
+          <DependentsInput
+            label="Parent A"
+            value={formData.parentADependents}
+            onChange={(val) => updateFormData({ parentADependents: val })}
+          />
+          <DependentsInput
+            label="Parent B"
+            value={formData.parentBDependents}
+            onChange={(val) => updateFormData({ parentBDependents: val })}
+          />
+        </div>
       </FieldGroup>
 
       {/* ------------------------------------------------------------ */}
@@ -224,5 +246,26 @@ function FilingStatusSelect({ value, onChange }) {
         </option>
       ))}
     </select>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DependentsInput — number of children a parent claims for taxes (blank = auto)
+// ---------------------------------------------------------------------------
+function DependentsInput({ label, value, onChange }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs font-medium text-slate-500">{label}</span>
+      <input
+        type="number"
+        min={0}
+        max={10}
+        inputMode="numeric"
+        placeholder="Auto"
+        value={value}
+        onChange={(e) => onChange(e.target.value === "" ? "" : Math.max(0, Number(e.target.value)))}
+        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+      />
+    </label>
   );
 }

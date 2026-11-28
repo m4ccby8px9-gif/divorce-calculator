@@ -35,6 +35,8 @@ const initialFormData = {
   numberOfChildren: 1,
   parentAFilingStatus: "single",
   parentBFilingStatus: "single",
+  parentADependents: "", // blank = automatic (HH filer claims all children)
+  parentBDependents: "",
   highEarnerTimesharePercent: 50,
 
   // Step 2: Parent A Income (placeholder fields, built out in next step)

@@ -57,7 +57,7 @@ export default function StepResults({ formData, resetForm }) {
             <span className="font-semibold">{result.payeeName}</span> per month
           </p>
           <p className="mt-1 text-xs text-indigo-600">
-          Santa Clara guideline — 40% of the high earner net minus 50% of the low earner net, after child support
+          Santa Clara guideline — 40% of the high earner net minus 50% of (the low earner net + child support)
           </p>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
