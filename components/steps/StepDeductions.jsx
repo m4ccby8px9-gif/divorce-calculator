@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Info, Heart, PiggyBank, Users, Home } from "lucide-react";
+import { Info, Heart, PiggyBank, Users, Home, Wallet } from "lucide-react";
 
 export default function StepDeductions({ formData, updateFormData }) {
   const deductions = formData.deductions;
@@ -18,14 +18,14 @@ export default function StepDeductions({ formData, updateFormData }) {
   const parentATotal =
     num(deductions.parentAHealthInsurance) +
     num(deductions.parentAChildHealthInsurance) +
-    num(deductions.parentARetirement) +
+    num(deductions.parentAMandatoryRetirement) +
     num(deductions.parentAUnionDues) +
     num(deductions.parentAMortgageInterest);
 
   const parentBTotal =
     num(deductions.parentBHealthInsurance) +
     num(deductions.parentBChildHealthInsurance) +
-    num(deductions.parentBRetirement) +
+    num(deductions.parentBMandatoryRetirement) +
     num(deductions.parentBUnionDues) +
     num(deductions.parentBMortgageInterest);
 
@@ -61,10 +61,19 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<PiggyBank size={16} />}
             label="Mandatory retirement contributions"
-            tooltip="Contributions REQUIRED by the employer or union — not voluntary 401(k). Examples: CalPERS, CalSTRS. Voluntary contributions do NOT count. Allowed under § 4059(c)."
-            value={deductions.parentARetirement}
-            onChange={(val) => updateField("parentARetirement", val)}
+            tooltip="Contributions REQUIRED as a condition of employment — e.g. CalPERS, CalSTRS, or employer-mandated pension withholdings. Allowed under § 4059(c). Do NOT include voluntary 401(k)/403(b); use the field below for those."
+            value={deductions.parentAMandatoryRetirement}
+            onChange={(val) => updateField("parentAMandatoryRetirement", val)}
             placeholder="e.g. 400"
+          />
+
+          <DeductionField
+            icon={<Wallet size={16} />}
+            label="Voluntary 401(k) / 403(b) contributions"
+            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (income is treated as if never deferred). Enter for your records only; this amount is excluded from the calculation."
+            value={deductions.parentAVoluntaryRetirement401k}
+            onChange={(val) => updateField("parentAVoluntaryRetirement401k", val)}
+            placeholder="e.g. 500"
           />
 
           <DeductionField
@@ -95,7 +104,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           </p>
           <p className="mt-1 text-xs text-blue-700">
             Subtracted from Parent A's gross income to estimate net
-            disposable income under § 4059.
+            disposable income under § 4059. Voluntary 401(k)/403(b) is excluded.
           </p>
         </div>
       </div>
@@ -132,10 +141,19 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<PiggyBank size={16} />}
             label="Mandatory retirement contributions"
-            tooltip="Contributions REQUIRED by the employer or union — not voluntary 401(k). Examples: CalPERS, CalSTRS. Voluntary contributions do NOT count. Allowed under § 4059(c)."
-            value={deductions.parentBRetirement}
-            onChange={(val) => updateField("parentBRetirement", val)}
+            tooltip="Contributions REQUIRED as a condition of employment — e.g. CalPERS, CalSTRS, or employer-mandated pension withholdings. Allowed under § 4059(c). Do NOT include voluntary 401(k)/403(b); use the field below for those."
+            value={deductions.parentBMandatoryRetirement}
+            onChange={(val) => updateField("parentBMandatoryRetirement", val)}
             placeholder="e.g. 400"
+          />
+
+          <DeductionField
+            icon={<Wallet size={16} />}
+            label="Voluntary 401(k) / 403(b) contributions"
+            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (income is treated as if never deferred). Enter for your records only; this amount is excluded from the calculation."
+            value={deductions.parentBVoluntaryRetirement401k}
+            onChange={(val) => updateField("parentBVoluntaryRetirement401k", val)}
+            placeholder="e.g. 500"
           />
 
           <DeductionField
@@ -166,7 +184,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           </p>
           <p className="mt-1 text-xs text-violet-700">
             Subtracted from Parent B's gross income to estimate net
-            disposable income under § 4059.
+            disposable income under § 4059. Voluntary 401(k)/403(b) is excluded.
           </p>
         </div>
       </div>
