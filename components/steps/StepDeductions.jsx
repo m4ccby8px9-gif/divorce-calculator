@@ -19,15 +19,13 @@ export default function StepDeductions({ formData, updateFormData }) {
     num(deductions.parentAHealthInsurance) +
     num(deductions.parentAChildHealthInsurance) +
     num(deductions.parentAMandatoryRetirement) +
-    num(deductions.parentAUnionDues) +
-    num(deductions.parentAMortgageInterest);
+    num(deductions.parentAUnionDues);
 
   const parentBTotal =
     num(deductions.parentBHealthInsurance) +
     num(deductions.parentBChildHealthInsurance) +
     num(deductions.parentBMandatoryRetirement) +
-    num(deductions.parentBUnionDues) +
-    num(deductions.parentBMortgageInterest);
+    num(deductions.parentBUnionDues);
 
   return (
     <div className="space-y-10">
@@ -70,7 +68,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<Wallet size={16} />}
             label="Voluntary 401(k) / 403(b) contributions"
-            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (income is treated as if never deferred). Enter for your records only; this amount is excluded from the calculation."
+            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (they are not subtracted from income). They are pre-tax, though, so they lower the tax estimate."
             value={deductions.parentAVoluntaryRetirement401k}
             onChange={(val) => updateField("parentAVoluntaryRetirement401k", val)}
             placeholder="e.g. 500"
@@ -88,7 +86,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<Home size={16} />}
             label="Mortgage interest & property taxes"
-            tooltip="Monthly mortgage interest (not principal) plus property taxes on Parent A's current residence. Find on mortgage statement or Form 1098. Allowed under § 4059(f)."
+            tooltip="Monthly mortgage interest (not principal) plus property taxes on Parent A's current residence. Find on mortgage statement or Form 1098. Not subtracted directly: it is used as an itemized deduction that lowers the tax estimate."
             value={deductions.parentAMortgageInterest}
             onChange={(val) => updateField("parentAMortgageInterest", val)}
             placeholder="e.g. 1200"
@@ -104,7 +102,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           </p>
           <p className="mt-1 text-xs text-blue-700">
             Subtracted from Parent A's gross income to estimate net
-            disposable income under § 4059. Voluntary 401(k)/403(b) is excluded.
+            disposable income under § 4059. Voluntary 401(k)/403(b) and mortgage interest/property tax are not subtracted here; they lower the tax estimate instead.
           </p>
         </div>
       </div>
@@ -150,7 +148,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<Wallet size={16} />}
             label="Voluntary 401(k) / 403(b) contributions"
-            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (income is treated as if never deferred). Enter for your records only; this amount is excluded from the calculation."
+            tooltip="Elective deferrals you choose to make — not required by your employer. Under § 4059, these do NOT reduce net disposable income (they are not subtracted from income). They are pre-tax, though, so they lower the tax estimate."
             value={deductions.parentBVoluntaryRetirement401k}
             onChange={(val) => updateField("parentBVoluntaryRetirement401k", val)}
             placeholder="e.g. 500"
@@ -168,7 +166,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           <DeductionField
             icon={<Home size={16} />}
             label="Mortgage interest & property taxes"
-            tooltip="Monthly mortgage interest (not principal) plus property taxes on Parent B's current residence. Find on mortgage statement or Form 1098. Allowed under § 4059(f)."
+            tooltip="Monthly mortgage interest (not principal) plus property taxes on Parent B's current residence. Find on mortgage statement or Form 1098. Not subtracted directly: it is used as an itemized deduction that lowers the tax estimate."
             value={deductions.parentBMortgageInterest}
             onChange={(val) => updateField("parentBMortgageInterest", val)}
             placeholder="e.g. 1200"
@@ -184,7 +182,7 @@ export default function StepDeductions({ formData, updateFormData }) {
           </p>
           <p className="mt-1 text-xs text-violet-700">
             Subtracted from Parent B's gross income to estimate net
-            disposable income under § 4059. Voluntary 401(k)/403(b) is excluded.
+            disposable income under § 4059. Voluntary 401(k)/403(b) and mortgage interest/property tax are not subtracted here; they lower the tax estimate instead.
           </p>
         </div>
       </div>
