@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Scale } from "lucide-react";
 import StepFamily from "./steps/StepFamily";
 import StepParentAIncome from "./steps/StepParentAIncome";
 import StepParentBIncome from "./steps/StepParentBIncome";
@@ -111,33 +111,67 @@ export default function CalculatorWizard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4">
-      <div className="mx-auto w-full max-w-3xl">
-        {/* ---------------------------------------------------------- */}
-        {/* PROGRESS BAR */}
-        {/* ---------------------------------------------------------- */}
-        <div className="mb-8 text-center">
-  <div className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-1.5 mb-3">
-    <span className="text-xs font-semibold text-white uppercase tracking-wide">California Family Code § 4055</span>
-  </div>
-  <h1 className="text-3xl font-extrabold text-slate-900">California Child Support and Spousal Support</h1>
-  <h1 className="text-3xl font-extrabold text-blue-600">Calculator</h1>
-  <p className="mt-2 text-sm text-slate-500">Enter your financial information below to get an estimated monthly child and spousal support amount.</p>
-</div>
-        <ProgressBar steps={STEPS} currentStep={currentStep} />
+    <div className="min-h-screen bg-slate-50">
+      {/* ---------------------------------------------------------- */}
+      {/* HEADER BAND: bold navy band with a trust line */}
+      {/* ---------------------------------------------------------- */}
+      <header className="bg-[#0B1F44] px-4 pb-32 pt-6 text-white">
+        <div className="mx-auto w-full max-w-3xl">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400">
+                <Scale size={22} className="text-[#0B1F44]" strokeWidth={2.2} />
+              </div>
+              <span className="font-display text-lg font-bold">CA Support Calculator</span>
+            </div>
+            <span className="text-sm text-indigo-200">Free estimate · Updated for 2026 tax rules</span>
+          </div>
 
+          <div className="mt-10 flex flex-col gap-5">
+            <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/25 bg-white/10 py-1.5 pl-2 pr-4">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500">
+                <Check size={14} strokeWidth={3} className="text-white" />
+              </span>
+              <span className="text-sm font-semibold">
+                Uses the same guideline formula as California courts
+              </span>
+            </div>
+            <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              Estimate California child and spousal support in minutes.
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-indigo-100">
+              Answer a few questions about your family and income. We apply
+              Family Code § 4055 and the temporary spousal support guideline to
+              give you a monthly estimate.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {["Child support · FC § 4055", "Temporary spousal support", "2026 federal and CA tax"].map((chip) => (
+                <span key={chip} className="rounded-lg bg-white/10 px-3.5 py-2 text-sm font-medium">
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto -mt-24 w-full max-w-3xl px-4 pb-16">
         {/* ---------------------------------------------------------- */}
-        {/* MAIN CONTENT CARD */}
+        {/* MAIN CONTENT CARD (overlaps the header band) */}
         {/* Each step component receives formData (to read) and
-            updateFormData (to write). This is a temporary placeholder
-            until Step 2 builds the real Step 1-4 components. */}
+            updateFormData (to write). */}
         {/* ---------------------------------------------------------- */}
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-100 px-6 py-5 sm:px-8">
-            <p className="text-sm font-medium text-blue-600">
+        <div className="rounded-2xl bg-white shadow-[0_20px_50px_rgba(11,31,68,0.18)]">
+          {/* PROGRESS BAR */}
+          <div className="border-b border-slate-100 px-6 py-6 sm:px-8">
+            <ProgressBar steps={STEPS} currentStep={currentStep} />
+          </div>
+
+          <div className="px-6 pt-7 sm:px-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
               Step {currentStep} of {totalSteps}
             </p>
-            <h2 className="mt-1 text-xl font-semibold text-slate-900">
+            <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
               {STEPS[currentStep - 1].label}
             </h2>
           </div>
@@ -156,18 +190,17 @@ export default function CalculatorWizard() {
               />
             )}
             {currentStep === 3 && (
-            <StepParentBIncome
-              formData={formData}
-              updateFormData={updateFormData}
-            />
-          )}
-          {currentStep === 4 && (
+              <StepParentBIncome
+                formData={formData}
+                updateFormData={updateFormData}
+              />
+            )}
+            {currentStep === 4 && (
               <StepDeductions formData={formData} updateFormData={updateFormData} />
             )}
             {currentStep === 5 && (
               <StepResults formData={formData} resetForm={resetForm} />
             )}
-            
           </div>
 
           {/* -------------------------------------------------------- */}
@@ -178,26 +211,22 @@ export default function CalculatorWizard() {
               type="button"
               onClick={goBack}
               disabled={isFirstStep}
-              className="rounded-lg px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+              className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
             >
-              Back
+              ← Back
             </button>
 
             <button
               type="button"
               onClick={goNext}
               disabled={isLastStep}
-              className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-blue-600"
+              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-blue-600"
             >
-              {isLastStep ? "Done" : "Next"}
+              {isLastStep ? "Done" : `Continue to ${STEPS[currentStep].label} →`}
             </button>
           </div>
         </div>
-
-        {/* Dev-only helper so you can SEE state persisting across steps
-            while you're testing. Safe to delete once you trust it works. */}
-        
-      </div>
+      </main>
     </div>
   );
 }
@@ -229,15 +258,15 @@ function ProgressBar({ steps, currentStep }) {
                   isCompleted
                     ? "border-blue-600 bg-blue-600 text-white"
                     : isActive
-                    ? "border-blue-600 bg-white text-blue-600"
-                    : "border-slate-300 bg-white text-slate-400"
+                    ? "border-blue-600 bg-blue-600 text-white"
+                    : "border-indigo-50 bg-indigo-50 text-indigo-800"
                 }`}
               >
                 {isCompleted ? <Check size={18} /> : step.id}
               </div>
               <span
-                className={`mt-2 whitespace-nowrap text-xs font-medium ${
-                  isActive || isCompleted ? "text-blue-600" : "text-slate-400"
+                className={`mt-2 hidden whitespace-nowrap text-xs font-medium sm:block ${
+                  isActive ? "font-semibold text-slate-900" : isCompleted ? "text-blue-600" : "text-slate-500"
                 }`}
               >
                 {step.label}

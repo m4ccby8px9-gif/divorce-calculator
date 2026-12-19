@@ -21,51 +21,114 @@ export default function StepResults({ formData, resetForm }) {
     childSupport: result.childSupportAmount,
   });
 
+  // Sum the rounded figures so the total matches the two numbers shown below it
+  const totalSupport = Math.round(result.childSupportAmount || 0) + Math.round(spousalSupport || 0);
+  const childPct = totalSupport > 0
+    ? Math.round(((result.childSupportAmount || 0) / totalSupport) * 100)
+    : 0;
+
   return (
     <div className="space-y-6">
 
-      <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50 px-6 py-8 text-center">
-        <div className="flex items-center justify-center gap-2 text-emerald-700">
-          <Scale size={20} />
-          <p className="text-sm font-semibold uppercase tracking-wide">
-            Estimated Monthly Child Support
-          </p>
-        </div>
-        <p className="mt-3 text-5xl font-bold text-emerald-900">
-          {formatCurrency(result.childSupportAmount)}
+      {/* ---------------------------------------------------------- */}
+      {/* HERO: big total figure */}
+      {/* ---------------------------------------------------------- */}
+      <div className="rounded-3xl bg-[#0B1F44] px-6 py-8 text-white sm:px-10 sm:py-10">
+        <p className="text-sm font-semibold uppercase tracking-wide text-indigo-200">
+          Estimated total support
         </p>
-        {result.formula.numberOfChildren === 0 ? (
-          <p className="mt-3 text-sm text-emerald-700">
-            No child support: no minor children were entered
-          </p>
-        ) : (
-          <p className="mt-3 text-sm text-emerald-700">
-            <span className="font-semibold">{result.payorName}</span> pays{" "}
-            <span className="font-semibold">{result.payeeName}</span> per month
-          </p>
-        )}
-        <p className="mt-1 text-xs text-emerald-600">
-          Based on CA Family Code § 4055 — CS = K[HN − (H%)(TN)]
+        <p className="mt-2 font-display text-6xl font-bold leading-none tracking-tight sm:text-7xl">
+          {formatCurrency(totalSupport)}
+          <span className="ml-2 text-2xl font-medium tracking-normal text-indigo-200 sm:text-3xl">/ month</span>
+        </p>
+        <p className="mt-3 text-base text-indigo-100 sm:text-lg">
+          {totalSupport > 0 ? (
+            <>
+              <span className="font-semibold">{result.payorName}</span> pays{" "}
+              <span className="font-semibold">{result.payeeName}</span> · about{" "}
+              {formatCurrency(totalSupport * 12)} a year
+            </>
+          ) : (
+            "No support is owed based on the figures entered"
+          )}
         </p>
       </div>
-      <div className="rounded-2xl border-2 border-indigo-200 bg-indigo-50 px-6 py-8 text-center">
-          <div className="flex items-center justify-center gap-2 text-indigo-700">
-            <DollarSign size={20} />
-            <p className="text-sm font-semibold uppercase tracking-wide">
-              Estimated Temporary Spousal Support
-            </p>
+
+      {/* ---------------------------------------------------------- */}
+      {/* CHILD + SPOUSAL FIGURES */}
+      {/* ---------------------------------------------------------- */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 border-t-[6px] border-t-blue-600 bg-white px-6 py-6">
+          <div className="flex items-center gap-2 text-blue-700">
+            <Scale size={18} />
+            <p className="text-sm font-semibold">Child support</p>
           </div>
-          <p className="mt-3 text-5xl font-bold text-indigo-900">
-            {formatCurrency(spousalSupport)}
+          <p className="mt-3 font-display text-5xl font-bold leading-none text-slate-900">
+            {formatCurrency(result.childSupportAmount)}
           </p>
-          <p className="mt-3 text-sm text-indigo-700">
-            <span className="font-semibold">{result.payorName}</span> pays{" "}
-            <span className="font-semibold">{result.payeeName}</span> per month
-          </p>
-          <p className="mt-1 text-xs text-indigo-600">
-          Santa Clara guideline — 40% of the high earner net minus 50% of (the low earner net + child support)
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            {result.formula.numberOfChildren === 0
+              ? "No child support: no minor children were entered."
+              : "Guideline amount under CA Family Code § 4055: CS = K[HN − (H%)(TN)]."}
           </p>
         </div>
+        <div className="rounded-2xl border border-slate-200 border-t-[6px] border-t-amber-500 bg-white px-6 py-6">
+          <div className="flex items-center gap-2 text-amber-700">
+            <DollarSign size={18} />
+            <p className="text-sm font-semibold">Temporary spousal support</p>
+          </div>
+          <p className="mt-3 font-display text-5xl font-bold leading-none text-slate-900">
+            {formatCurrency(spousalSupport)}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Santa Clara guideline: 40% of the high earner net minus 50% of (the low earner net + child support).
+          </p>
+        </div>
+      </div>
+
+      {/* ---------------------------------------------------------- */}
+      {/* SPLIT CHART */}
+      {/* ---------------------------------------------------------- */}
+      {totalSupport > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="font-display text-lg font-bold text-slate-900">
+              How the {formatCurrency(totalSupport)} splits
+            </p>
+            <p className="text-sm text-slate-500">Share of monthly total</p>
+          </div>
+          <div
+            className="mt-4 flex h-12 gap-[3px] overflow-hidden rounded-xl"
+            role="img"
+            aria-label={`Child support ${childPct} percent, spousal support ${100 - childPct} percent`}
+          >
+            {childPct > 0 && (
+              <div
+                className="flex items-center bg-blue-600 px-4 text-sm font-bold text-white"
+                style={{ width: `${childPct}%` }}
+              >
+                {childPct >= 10 ? `${childPct}%` : ""}
+              </div>
+            )}
+            {childPct < 100 && (
+              <div className="flex flex-1 items-center bg-amber-400 px-4 text-sm font-bold text-[#0B1F44]">
+                {100 - childPct >= 10 ? `${100 - childPct}%` : ""}
+              </div>
+            )}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-6 text-sm text-slate-700">
+            <span className="flex items-center gap-2">
+              <span className="h-3.5 w-3.5 rounded bg-blue-600" />
+              Child support {formatCurrency(result.childSupportAmount)}
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="h-3.5 w-3.5 rounded bg-amber-400" />
+              Spousal support {formatCurrency(spousalSupport)}
+            </span>
+          </div>
+        </div>
+      )}
+
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
           <p className="text-xs text-amber-800">
             <span className="font-semibold">This is a temporary estimate only.</span>{" "}
@@ -178,7 +241,7 @@ export default function StepResults({ formData, resetForm }) {
           </div>
         )}
       </div>
-      <button type="button" onClick={resetForm} className="w-full rounded-lg bg-red-500 py-3 text-sm font-semibold text-white transition hover:bg-red-600">Start Over — Run a New Calculation</button>
+      <button type="button" onClick={resetForm} className="w-full rounded-xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Start Over — Run a New Calculation</button>
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-4">
         <div className="flex gap-3">
           <AlertCircle size={16} className="mt-0.5 shrink-0 text-amber-600" />
